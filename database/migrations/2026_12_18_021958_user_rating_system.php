@@ -12,7 +12,8 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('user_ratings', function (Blueprint $table) {
+        $isPostgres = DB::getDriverName() == 'pgsql';
+        Schema::create('user_ratings', function (Blueprint $table) use ($isPostgres) {
             $table->id();
 
             // One review per Supabase Auth user. Deleting the auth user removes the review too.
@@ -25,7 +26,15 @@ return new class extends Migration
             $table->unsignedTinyInteger('rating');
             $table->text('body');
             $table->timestamps();
+
+            if($isPostgres) {
+                $table->foreign('user_id')->references('id')->on('auth.users')->cascadeOnDelete();
+            }
         });
+
+        if(!$isPostgres) {
+            return;
+        }
 
         DB::statement('alter table user_ratings add constraint reviews_rating_range check (rating between 1 and 5)');
 
