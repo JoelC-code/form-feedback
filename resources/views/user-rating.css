@@ -1,0 +1,480 @@
+/* resources/views/reviews.css
+   Rating + login + live list. Everything is scoped to .reviews so it can't clash with concert.css.
+   The section is a self-contained light panel, so it works on top of any page background. */
+
+.reviews {
+    --rv-ink: #151b19;
+    --rv-muted: #5d6965;
+    --rv-line: #e2e0d4;
+    --rv-bg: #f4f3ed;
+    --rv-card: #ffffff;
+    --rv-soft: #fbfaf5;
+    --rv-accent: #f0612f;
+    --rv-accent-dark: #c9481b;
+    --rv-live: #2fb36d;
+    --rv-radius: 20px;
+
+    width: min(1120px, calc(100% - 2rem));
+    margin: clamp(2.5rem, 6vw, 5rem) auto;
+    padding: clamp(1.25rem, 4vw, 3rem);
+    background: var(--rv-bg);
+    color: var(--rv-ink);
+    border-radius: 28px;
+    font-family: inherit;
+    line-height: 1.5;
+}
+
+.reviews *,
+.reviews *::before,
+.reviews *::after {
+    box-sizing: border-box;
+}
+
+/* ---------- Header ---------- */
+
+.rv-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.rv-eyebrow {
+    margin: 0 0 0.5rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--rv-accent);
+}
+
+.rv-title {
+    margin: 0;
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+}
+
+.rv-sub {
+    max-width: 48ch;
+    margin: 0.75rem 0 0;
+    color: var(--rv-muted);
+}
+
+.rv-spark {
+    color: var(--rv-accent);
+    font-size: 2rem;
+    line-height: 1;
+}
+
+/* ---------- Layout ---------- */
+
+.rv-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.rv-card {
+    padding: 1.5rem;
+    background: var(--rv-card);
+    border: 1px solid var(--rv-line);
+    border-radius: var(--rv-radius);
+    box-shadow: 0 12px 32px -18px rgba(21, 27, 25, 0.25);
+}
+
+.rv-card-title {
+    margin: 0 0 0.35rem;
+    font-size: 1.05rem;
+}
+
+.rv-lede {
+    margin: 0 0 1.25rem;
+    color: var(--rv-muted);
+}
+
+/* ---------- Messages ---------- */
+
+.rv-alert,
+.rv-status {
+    margin: 0 0 1rem;
+    padding: 0.8rem 1rem;
+    border-radius: 12px;
+    font-size: 0.88rem;
+}
+
+.rv-alert {
+    background: #fdecea;
+    color: #8a2417;
+}
+
+.rv-alert ul {
+    margin: 0;
+    padding-left: 1.1rem;
+}
+
+.rv-status {
+    background: #e8f6ee;
+    color: #1d6b43;
+}
+
+/* ---------- Tabs ---------- */
+
+.rv-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.25rem;
+    margin-bottom: 1.25rem;
+    padding: 0.25rem;
+    background: var(--rv-soft);
+    border: 1px solid var(--rv-line);
+    border-radius: 999px;
+}
+
+.rv-tab {
+    padding: 0.6rem 1rem;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--rv-muted);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+}
+
+.rv-tab[aria-selected="true"] {
+    background: var(--rv-ink);
+    color: #fff;
+}
+
+/* ---------- Forms ---------- */
+
+.rv-form[hidden] {
+    display: none;
+}
+
+.rv-field {
+    display: grid;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+}
+
+.rv-field label,
+.rv-rating legend {
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+.rv-input,
+.rv-textarea {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--rv-line);
+    border-radius: 14px;
+    background: var(--rv-card);
+    color: var(--rv-ink);
+    font: inherit;
+}
+
+.rv-input::placeholder,
+.rv-textarea::placeholder {
+    color: #a3a89f;
+}
+
+.rv-input:focus,
+.rv-textarea:focus {
+    outline: 2px solid var(--rv-accent);
+    outline-offset: 1px;
+    border-color: transparent;
+}
+
+.rv-textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+.rv-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 0.9rem 1.25rem;
+    border: 0;
+    border-radius: 14px;
+    background: var(--rv-ink);
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.15s;
+}
+
+.rv-btn:hover {
+    background: var(--rv-accent);
+}
+
+.rv-btn:active {
+    transform: translateY(1px);
+}
+
+.rv-link {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--rv-accent-dark);
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+.rv-link--danger {
+    color: #a32b1c;
+}
+
+.rv-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.rv-actions .rv-btn {
+    flex: 1;
+}
+
+/* ---------- Signed-in user ---------- */
+
+.rv-user {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--rv-line);
+}
+
+.rv-avatar {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--rv-accent);
+    color: #fff;
+    font-weight: 800;
+}
+
+.rv-user-meta {
+    flex: 1;
+    min-width: 0;
+}
+
+.rv-user-meta strong,
+.rv-user-meta small {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.rv-user-meta small {
+    color: var(--rv-muted);
+}
+
+/* ---------- Star picker ---------- */
+
+.rv-rating {
+    margin: 0 0 1rem;
+    padding: 0;
+    border: 0;
+}
+
+.rv-rating legend {
+    padding: 0;
+    margin-bottom: 0.35rem;
+}
+
+/* DOM order is 5..1 and the row is reversed, so "later siblings" are the lower stars. */
+.rv-stars-input {
+    position: relative;
+    display: inline-flex;
+    flex-direction: row-reverse;
+}
+
+.rv-stars-input input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.rv-stars-input label {
+    padding: 0 0.1rem;
+    color: #d5d2c4;
+    font-size: 2rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 0.12s;
+}
+
+.rv-stars-input input:checked ~ label,
+.rv-stars-input label:hover,
+.rv-stars-input label:hover ~ label {
+    color: var(--rv-accent);
+}
+
+.rv-stars-input input:focus-visible + label {
+    outline: 2px solid var(--rv-ink);
+    outline-offset: 2px;
+    border-radius: 6px;
+}
+
+.rv-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* ---------- Live list ---------- */
+
+.rv-live {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 1rem;
+    color: var(--rv-muted);
+    font-size: 0.8rem;
+}
+
+.rv-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #c9c6b8;
+}
+
+.rv-dot.is-live {
+    background: var(--rv-live);
+    animation: rv-pulse 2s infinite;
+}
+
+@keyframes rv-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(47, 179, 109, 0.5); }
+    70% { box-shadow: 0 0 0 8px rgba(47, 179, 109, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(47, 179, 109, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rv-dot.is-live {
+        animation: none;
+    }
+}
+
+.rv-summary {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--rv-line);
+}
+
+.rv-score {
+    font-size: 2.75rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.04em;
+}
+
+.rv-summary small {
+    display: block;
+    color: var(--rv-muted);
+}
+
+.rv-stars {
+    color: var(--rv-accent);
+    font-size: 1rem;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+}
+
+.rv-item {
+    margin-bottom: 0.75rem;
+    padding: 1rem 1.1rem;
+    background: var(--rv-soft);
+    border: 1px solid var(--rv-line);
+    border-radius: 16px;
+}
+
+.rv-item--mine {
+    background: #fff7f2;
+    border-color: var(--rv-accent);
+}
+
+.rv-item-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.2rem;
+}
+
+.rv-item-head time {
+    margin-left: auto;
+    color: var(--rv-muted);
+    font-size: 0.75rem;
+}
+
+.rv-badge {
+    padding: 0.1rem 0.5rem;
+    border-radius: 999px;
+    background: var(--rv-accent);
+    color: #fff;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.rv-text {
+    margin: 0.5rem 0 0;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+}
+
+.rv-empty {
+    margin: 1.5rem 0;
+    color: var(--rv-muted);
+    text-align: center;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (min-width: 861px) {
+    .rv-card--account {
+        position: sticky;
+        top: 1.5rem;
+    }
+}
+
+@media (max-width: 860px) {
+    .rv-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .rv-item-head time {
+        width: 100%;
+        margin-left: 0;
+    }
+}
