@@ -1,6 +1,6 @@
 {
   "resources/css/app.css": {
-    "file": "assets/app-43X8Xrkb.css",
+    "file": "assets/app-CYisk_Af.css",
     "src": "resources/css/app.css",
     "isEntry": true,
     "name": "app",
@@ -12,6 +12,12 @@
     "file": "assets/app-Buj5iI_6.js",
     "name": "app",
     "src": "resources/js/app.js",
+    "isEntry": true
+  },
+  "resources/js/user-rating.js": {
+    "file": "assets/user-rating-C5Dfix9Q.js",
+    "name": "user-rating",
+    "src": "resources/js/user-rating.js",
     "isEntry": true
   }
 }

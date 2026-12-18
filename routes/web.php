@@ -1,14 +1,15 @@
 <?php
 
 use App\Http\Controllers\FormController;
+use App\Http\Controllers\SupabaseAuthController;
+use App\Http\Controllers\UserRatingController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\{UserRatingController, SupabaseAuthController};
 
-Route::view('/', 'welcome')->name('home');
 Route::post('/registrations', [FormController::class, 'store'])->name('registrations.store');
 
 Route::get('/', [UserRatingController::class, 'index'])->name('home');
 Route::get('/reviews/list', [UserRatingController::class, 'list'])->name('reviews.list');
+Route::get('/reviews/account', [UserRatingController::class, 'account'])->name('reviews.account');
 Route::post('/reviews', [UserRatingController::class, 'store'])->name('reviews.store');
 Route::delete('/reviews', [UserRatingController::class, 'destroy'])->name('reviews.destroy');
 
