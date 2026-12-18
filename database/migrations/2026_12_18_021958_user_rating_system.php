@@ -15,13 +15,7 @@ return new class extends Migration
         $isPostgres = DB::getDriverName() == 'pgsql';
         Schema::create('user_ratings', function (Blueprint $table) use ($isPostgres) {
             $table->id();
-
-            // One review per Supabase Auth user. Deleting the auth user removes the review too.
             $table->uuid('user_id')->unique();
-            $table->foreign('user_id')->references('id')->on('auth.users')->cascadeOnDelete();
-
-            // Copied from the user's name at write time, because the browser (anon key)
-            // cannot read the auth schema.
             $table->string('author_name', 60);
             $table->unsignedTinyInteger('rating');
             $table->text('body');
